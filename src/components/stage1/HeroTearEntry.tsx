@@ -318,7 +318,7 @@ export const HeroTearEntry: React.FC<HeroTearEntryProps> = ({
       ref={sectionRef}
       id="hero-top"
       aria-label="The Undercurrent"
-      className="relative w-full min-h-[100dvh] bg-[#000000] text-[#F2EDE2] flex flex-col items-center justify-center overflow-x-clip select-none"
+      className="relative w-full h-[100dvh] bg-[#000000] text-[#F2EDE2] flex flex-col items-center justify-center overflow-hidden select-none"
     >
       {/* Static SVG ink-bleed displacement filter (painted once — zero animation cost) */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
@@ -344,11 +344,11 @@ export const HeroTearEntry: React.FC<HeroTearEntryProps> = ({
         </defs>
       </svg>
 
-      {/* Responsive Artwork Stage: portrait 3:4 on mobile, widescreen 16:9 on desktop */}
+      {/* Responsive Artwork Stage: portrait 3:4 fills/covers mobile viewport, widescreen 16:9 on desktop */}
       <div
-        className={`relative bg-[#000000] overflow-hidden ${
+        className={`relative shrink-0 bg-[#000000] overflow-hidden ${
           isMobileViewport
-            ? 'w-full max-w-[75dvh] aspect-[3/4]'
+            ? 'w-[max(100%,75dvh)] h-[max(100dvh,133.333vw)]'
             : 'w-full max-w-[177.78vh] aspect-[16/9]'
         }`}
       >
@@ -398,62 +398,60 @@ export const HeroTearEntry: React.FC<HeroTearEntryProps> = ({
           }}
         />
 
-        {/* Solitary Minimal White Light Cord */}
-        <div
-          ref={cordPivotRef}
-          className={`absolute top-0 z-[30] -translate-x-1/2 origin-top will-change-transform pointer-events-none ${
-            isMobileViewport ? 'left-[66%]' : 'left-[64.5%]'
-          }`}
-        >
-          <button
-            ref={cordSlideRef}
-            type="button"
-            onPointerDown={handleCordPointerDown}
-            onPointerMove={handleCordPointerMove}
-            onPointerUp={handleCordPointerUp}
-            onPointerCancel={handleCordPointerCancel}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                pullStateRef.current.velY = 270;
-                pullStateRef.current.pullY = 18;
-                toggleLamp();
-              }
-            }}
-            onClick={(e) => e.stopPropagation()}
-            aria-pressed={lampOn}
-            aria-label={lampOn ? 'Turn off light' : 'Turn on light'}
-            className="pointer-events-auto flex flex-col items-center -mt-[56px] px-7 pb-7 cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F5E4C8] touch-none will-change-transform group"
+        {/* Solitary Minimal White Light Cord (desktop anchored inside 16:9 stage) */}
+        {!isMobileViewport && (
+          <div
+            ref={cordPivotRef}
+            className="absolute top-0 left-[64.5%] z-[30] -translate-x-1/2 origin-top will-change-transform pointer-events-none"
           >
-            <span
-              className={`w-[2px] transition-colors duration-300 ${
-                isMobileViewport ? 'h-[clamp(112px,18dvh,175px)]' : 'h-[clamp(140px,22vh,255px)]'
-              } ${
-                lampOn
-                  ? 'bg-[#FFF5E2] shadow-[0_0_8px_rgba(255,214,142,0.55)]'
-                  : 'bg-[#F2F2F2] group-hover:bg-[#FFFFFF]'
-              }`}
-            />
-            <svg
-              width="20"
-              height="22"
-              viewBox="0 0 20 22"
-              aria-hidden="true"
-              className="block -mt-[1px] overflow-visible"
+            <button
+              ref={cordSlideRef}
+              type="button"
+              onPointerDown={handleCordPointerDown}
+              onPointerMove={handleCordPointerMove}
+              onPointerUp={handleCordPointerUp}
+              onPointerCancel={handleCordPointerCancel}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  pullStateRef.current.velY = 270;
+                  pullStateRef.current.pullY = 18;
+                  toggleLamp();
+                }
+              }}
+              onClick={(e) => e.stopPropagation()}
+              aria-pressed={lampOn}
+              aria-label={lampOn ? 'Turn off light' : 'Turn on light'}
+              className="pointer-events-auto flex flex-col items-center -mt-[56px] px-7 pb-7 cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F5E4C8] touch-none will-change-transform group"
             >
-              <path
-                d="M7.8 0 H12.2 C12.4 6.5 13.4 11.2 17.4 16.4 C18.1 17.3 17.5 18.6 16.3 18.6 H3.7 C2.5 18.6 1.9 17.3 2.6 16.4 C6.6 11.2 7.6 6.5 7.8 0 Z"
-                className="transition-all duration-300"
-                fill={lampOn ? '#FFF4DE' : '#F4F4F4'}
-                style={{
-                  filter: lampOn
-                    ? 'drop-shadow(0 0 10px rgba(255, 206, 126, 0.72))'
-                    : 'none',
-                }}
+              <span
+                className={`w-[2px] h-[clamp(140px,22vh,255px)] transition-colors duration-300 ${
+                  lampOn
+                    ? 'bg-[#FFF5E2] shadow-[0_0_8px_rgba(255,214,142,0.55)]'
+                    : 'bg-[#F2F2F2] group-hover:bg-[#FFFFFF]'
+                }`}
               />
-            </svg>
-          </button>
-        </div>
+              <svg
+                width="20"
+                height="22"
+                viewBox="0 0 20 22"
+                aria-hidden="true"
+                className="block -mt-[1px] overflow-visible"
+              >
+                <path
+                  d="M7.8 0 H12.2 C12.4 6.5 13.4 11.2 17.4 16.4 C18.1 17.3 17.5 18.6 16.3 18.6 H3.7 C2.5 18.6 1.9 17.3 2.6 16.4 C6.6 11.2 7.6 6.5 7.8 0 Z"
+                  className="transition-all duration-300"
+                  fill={lampOn ? '#FFF4DE' : '#F4F4F4'}
+                  style={{
+                    filter: lampOn
+                      ? 'drop-shadow(0 0 10px rgba(255, 206, 126, 0.72))'
+                      : 'none',
+                  }}
+                />
+              </svg>
+            </button>
+          </div>
+        )}
 
         {/* Desktop Typography */}
         <div className="hidden md:block absolute left-[4.2%] top-[7.5%] z-[18] pointer-events-none">
@@ -479,60 +477,36 @@ export const HeroTearEntry: React.FC<HeroTearEntryProps> = ({
           </p>
         </div>
 
-        {/* Mobile Title tucked cleanly into upper-left negative space (same layout as desktop) */}
-        <div className="md:hidden absolute top-[4.8%] left-[4.5%] right-[36%] z-[18] pointer-events-none">
-          <h1 className="font-textile text-[clamp(1.35rem,5.8vw,2.15rem)] text-left leading-[0.98]">
-            <span className="block">The</span>
-            <span className="block mt-[-0.04em]">Undercurrent</span>
-          </h1>
-        </div>
-
-        {/* Mobile Distressed Statement stacked in upper-right negative space (same layout as desktop) */}
-        <div className="md:hidden absolute right-[4%] top-[4.6%] w-[26%] z-[18] pointer-events-none">
-          <p
-            className="font-distressed text-[clamp(0.66rem,2.6vw,0.95rem)] text-left leading-[1.06]"
-            style={{ filter: 'url(#xerox-bleed)' }}
-          >
-            <span className="block">An exploration</span>
-            <span className="block">of ideas,</span>
-            <span className="block">patterns, and</span>
-            <span className="block">forces shaping</span>
-            <span className="block">our economies</span>
-            <span className="block">and societies,</span>
-            <span className="block">one question</span>
-            <span className="block">at a time.</span>
-          </p>
-        </div>
-
-        {/* Subtle Overall Atmospheric Yellow Hue */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-[22] pointer-events-none mix-blend-color transition-opacity duration-300"
-          style={{
-            background: '#D9B63A',
-            opacity: lampOn ? 0.24 : 0.16,
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-[21] pointer-events-none transition-opacity duration-300"
-          style={{
-            background: 'rgba(218, 178, 48, 0.085)',
-            opacity: lampOn ? 0.85 : 0.55,
-          }}
-        />
-
-        {/* Soft Yellow Hue concentrated around the hanging light cord */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-[23] pointer-events-none transition-opacity duration-300"
-          style={{
-            background: isMobileViewport
-              ? 'radial-gradient(ellipse 24% 24% at 66% 12%, rgba(242, 202, 68, 0.36) 0%, rgba(218, 172, 38, 0.12) 48%, rgba(0, 0, 0, 0) 80%)'
-              : 'radial-gradient(ellipse 18% 28% at 64.5% 15%, rgba(242, 202, 68, 0.34) 0%, rgba(218, 172, 38, 0.12) 48%, rgba(0, 0, 0, 0) 80%)',
-            opacity: lampOn ? 0.9 : 0.82,
-          }}
-        />
+        {/* Subtle Overall Atmospheric Yellow Hue (desktop inside stage) */}
+        {!isMobileViewport && (
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-[22] pointer-events-none mix-blend-color transition-opacity duration-300"
+              style={{
+                background: '#D9B63A',
+                opacity: lampOn ? 0.24 : 0.16,
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-[21] pointer-events-none transition-opacity duration-300"
+              style={{
+                background: 'rgba(218, 178, 48, 0.085)',
+                opacity: lampOn ? 0.85 : 0.55,
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-[23] pointer-events-none transition-opacity duration-300"
+              style={{
+                background:
+                  'radial-gradient(ellipse 18% 28% at 64.5% 15%, rgba(242, 202, 68, 0.34) 0%, rgba(218, 172, 38, 0.12) 48%, rgba(0, 0, 0, 0) 80%)',
+                opacity: lampOn ? 0.9 : 0.82,
+              }}
+            />
+          </>
+        )}
 
         {/* 6 Interactive Case Window Hotspots */}
         <div
@@ -594,6 +568,116 @@ export const HeroTearEntry: React.FC<HeroTearEntryProps> = ({
           )}
         </div>
       </div>
+
+      {/* Mobile Viewport-Anchored Typography, Cord & Yellow Atmospheric Overlays */}
+      {isMobileViewport && (
+        <>
+          {/* Mobile Title tucked cleanly into upper-left viewport space */}
+          <div className="md:hidden absolute top-[4.8%] left-[4.5%] right-[36%] z-[18] pointer-events-none">
+            <h1 className="font-textile text-[clamp(1.35rem,5.8vw,2.15rem)] text-left leading-[0.98]">
+              <span className="block">The</span>
+              <span className="block mt-[-0.04em]">Undercurrent</span>
+            </h1>
+          </div>
+
+          {/* Mobile Distressed Statement stacked in upper-right viewport space */}
+          <div className="md:hidden absolute right-[4%] top-[4.6%] w-[26%] z-[18] pointer-events-none">
+            <p
+              className="font-distressed text-[clamp(0.66rem,2.6vw,0.95rem)] text-left leading-[1.06]"
+              style={{ filter: 'url(#xerox-bleed)' }}
+            >
+              <span className="block">An exploration</span>
+              <span className="block">of ideas,</span>
+              <span className="block">patterns, and</span>
+              <span className="block">forces shaping</span>
+              <span className="block">our economies</span>
+              <span className="block">and societies,</span>
+              <span className="block">one question</span>
+              <span className="block">at a time.</span>
+            </p>
+          </div>
+
+          {/* Subtle Overall Atmospheric Yellow Hue covering full mobile viewport */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[22] pointer-events-none mix-blend-color transition-opacity duration-300"
+            style={{
+              background: '#D9B63A',
+              opacity: lampOn ? 0.24 : 0.16,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[21] pointer-events-none transition-opacity duration-300"
+            style={{
+              background: 'rgba(218, 178, 48, 0.085)',
+              opacity: lampOn ? 0.85 : 0.55,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[23] pointer-events-none transition-opacity duration-300"
+            style={{
+              background:
+                'radial-gradient(ellipse 24% 24% at 66% 12%, rgba(242, 202, 68, 0.36) 0%, rgba(218, 172, 38, 0.12) 48%, rgba(0, 0, 0, 0) 80%)',
+              opacity: lampOn ? 0.9 : 0.82,
+            }}
+          />
+
+          {/* Solitary Minimal White Light Cord anchored to mobile viewport */}
+          <div
+            ref={cordPivotRef}
+            className="absolute top-0 left-[66%] z-[30] -translate-x-1/2 origin-top will-change-transform pointer-events-none"
+          >
+            <button
+              ref={cordSlideRef}
+              type="button"
+              onPointerDown={handleCordPointerDown}
+              onPointerMove={handleCordPointerMove}
+              onPointerUp={handleCordPointerUp}
+              onPointerCancel={handleCordPointerCancel}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  pullStateRef.current.velY = 270;
+                  pullStateRef.current.pullY = 18;
+                  toggleLamp();
+                }
+              }}
+              onClick={(e) => e.stopPropagation()}
+              aria-pressed={lampOn}
+              aria-label={lampOn ? 'Turn off light' : 'Turn on light'}
+              className="pointer-events-auto flex flex-col items-center -mt-[56px] px-7 pb-7 cursor-grab active:cursor-grabbing focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F5E4C8] touch-none will-change-transform group"
+            >
+              <span
+                className={`w-[2px] h-[clamp(112px,18dvh,175px)] transition-colors duration-300 ${
+                  lampOn
+                    ? 'bg-[#FFF5E2] shadow-[0_0_8px_rgba(255,214,142,0.55)]'
+                    : 'bg-[#F2F2F2] group-hover:bg-[#FFFFFF]'
+                }`}
+              />
+              <svg
+                width="20"
+                height="22"
+                viewBox="0 0 20 22"
+                aria-hidden="true"
+                className="block -mt-[1px] overflow-visible"
+              >
+                <path
+                  d="M7.8 0 H12.2 C12.4 6.5 13.4 11.2 17.4 16.4 C18.1 17.3 17.5 18.6 16.3 18.6 H3.7 C2.5 18.6 1.9 17.3 2.6 16.4 C6.6 11.2 7.6 6.5 7.8 0 Z"
+                  className="transition-all duration-300"
+                  fill={lampOn ? '#FFF4DE' : '#F4F4F4'}
+                  style={{
+                    filter: lampOn
+                      ? 'drop-shadow(0 0 10px rgba(255, 206, 126, 0.72))'
+                      : 'none',
+                  }}
+                />
+              </svg>
+            </button>
+          </div>
+        </>
+      )}
     </section>
   );
 };
