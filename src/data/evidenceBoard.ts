@@ -1,0 +1,335 @@
+import { RoutePage } from '../types';
+
+export type BoardNodeType = 'investigation' | 'institution' | 'event' | 'finding';
+
+export interface EvidenceNode {
+  id: string;
+  label: string;
+  code: string;
+  type: BoardNodeType;
+  x: number; // Logical canvas coordinates (0..1200)
+  y: number; // Logical canvas coordinates (0..720)
+  summary: string;
+  redactedNote: string;
+  metric?: string;
+  route?: RoutePage;
+  routeId?: string;
+  provenance: 'Public Data' | 'Illustrative Simulation';
+}
+
+export interface EvidenceEdge {
+  from: string;
+  to: string;
+  label: string;
+  moneyFlow?: boolean;
+}
+
+export const BOARD_NODE_STYLES: Record<
+  BoardNodeType,
+  { label: string; color: string; bg: string; border: string }
+> = {
+  investigation: {
+    label: 'Investigations',
+    color: '#EDE6D6',
+    bg: '#1A1614',
+    border: '#B80F18',
+  },
+  institution: {
+    label: 'Institutions & Capital',
+    color: '#F3E8C8',
+    bg: '#1C1914',
+    border: '#C99A2C',
+  },
+  event: {
+    label: 'Structural Events',
+    color: '#DEE4E7',
+    bg: '#14191C',
+    border: '#5B6B73',
+  },
+  finding: {
+    label: 'Empirical Findings',
+    color: '#E4E6D9',
+    bg: '#161813',
+    border: '#8E9960',
+  },
+};
+
+export const INITIAL_BOARD_NODES: EvidenceNode[] = [
+  // Investigations (7 core stories)
+  {
+    id: 'inv-prod',
+    label: 'Productivity vs. Pay',
+    code: 'CASE-01',
+    type: 'investigation',
+    x: 245,
+    y: 165,
+    metric: '+41.2 pts wedge',
+    summary: 'Harmonized U.S. nonfarm labour productivity grew far faster than typical worker compensation after 1979.',
+    redactedNote: 'Deflator choice accounts for nearly 38% of the apparent gap — CPI-U vs. PCE-weighted output price.',
+    route: 'article',
+    routeId: 'productivity-compensation-decoupling',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inv-index',
+    label: 'Weight of the Ten',
+    code: 'CASE-02',
+    type: 'investigation',
+    x: 590,
+    y: 135,
+    metric: '35.8% top-10',
+    summary: 'Market-cap indexing concentrates passive retirement inflows into the largest ten equities.',
+    redactedNote: 'Effective S&P 500 breadth compressed from 138 stocks (2015) down to 54 stocks (2024).',
+    route: 'article',
+    routeId: 'equity-index-concentration-passive-flows',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inv-house',
+    label: 'Urban Land Bottleneck',
+    code: 'CASE-03',
+    type: 'investigation',
+    x: 945,
+    y: 195,
+    metric: '184 vs. 91 idx',
+    summary: 'Divergent zoning regimes turned housing into either a depreciating utility or a leveraged asset.',
+    redactedNote: 'Municipal permit cycles averaged 18+ months in constrained metros versus under 4 months in Tokyo.',
+    route: 'article',
+    routeId: 'metropolitan-housing-supply-elasticity',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inv-trade',
+    label: 'Slowbalization Goods',
+    code: 'CASE-04',
+    type: 'investigation',
+    x: 960,
+    y: 485,
+    metric: '2.08 → 0.96',
+    summary: 'Global merchandise trade volume stopped multiplying GDP growth after the 2008 financial crisis.',
+    redactedNote: 'Services trade and cross-border IP royalties quietly replaced physical container growth.',
+    route: 'article',
+    routeId: 'global-trade-elasticity-slowdown',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inv-buyback',
+    label: 'Buybacks vs. Capex',
+    code: 'CASE-05',
+    type: 'investigation',
+    x: 595,
+    y: 405,
+    metric: '58% payouts',
+    summary: 'S&P 500 firms directed more cash to repurchases and dividends than physical plant investment.',
+    redactedNote: 'Software & IP intangibles offset roughly a third of the apparent tangible investment drop.',
+    route: 'article',
+    routeId: 'corporate-buybacks-vs-capex-allocation',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inv-shrink',
+    label: 'Shrinkflation Blindness',
+    code: 'CASE-06',
+    type: 'investigation',
+    x: 245,
+    y: 475,
+    metric: '3.2× drop',
+    summary: 'Consumers penalize visible shelf-price increases three times more severely than silent package cuts.',
+    redactedNote: 'Simulated lab cohorts reacted within 1 day to sticker hikes, yet needed 4.2 weeks to catch downsizing.',
+    route: 'article',
+    routeId: 'left-digit-anchoring-shrinkflation-blindness',
+    provenance: 'Illustrative Simulation',
+  },
+  {
+    id: 'inv-revs',
+    label: 'Revising the Present',
+    code: 'CASE-07',
+    type: 'investigation',
+    x: 415,
+    y: 600,
+    metric: '±48k payrolls',
+    summary: 'Real-time macro releases frequently swing dramatically after annual benchmark tax revisions.',
+    redactedNote: 'Initial monthly prints guide central banks despite wide preliminary response-rate noise.',
+    route: 'article',
+    routeId: 'macroeconomic-data-revisions-vintage-error',
+    provenance: 'Public Data',
+  },
+
+  // Institutions & Capital Entities
+  {
+    id: 'inst-etf',
+    label: 'Passive Index Funds',
+    code: 'ENT-01',
+    type: 'institution',
+    x: 425,
+    y: 255,
+    metric: '52% equity share',
+    summary: 'Price-insensitive allocation engines allocating every payroll contribution proportionally to market cap.',
+    redactedNote: 'Automatic inflows dampen price discovery in mid-cap stocks while amplifying momentum at the top.',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inst-sp10',
+    label: 'Mega-Cap Platforms',
+    code: 'ENT-02',
+    type: 'institution',
+    x: 755,
+    y: 265,
+    metric: '28% net margins',
+    summary: 'Asset-light technology and global platform firms capturing disproportionate free cash flow.',
+    redactedNote: 'High cash reserves insulate them from short-term policy rate tightening cycles.',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inst-cb',
+    label: 'Central Banks',
+    code: 'ENT-03',
+    type: 'institution',
+    x: 755,
+    y: 560,
+    metric: '5.25% peak rate',
+    summary: 'Monetary authorities steering credit cost while relying on preliminary vintage labour and CPI prints.',
+    redactedNote: 'Delayed housing-rent components lag spot market rents by 10 to 14 months.',
+    route: 'datalab',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'inst-fmcg',
+    label: 'Consumer Staples',
+    code: 'ENT-04',
+    type: 'institution',
+    x: 105,
+    y: 350,
+    metric: '+4.8 pp margin',
+    summary: 'Packaged goods manufacturers adjusting net weight and unit count to preserve left-digit price anchors.',
+    redactedNote: 'Unit-price shelf signage reduces silent downsizing elasticity by more than half.',
+    provenance: 'Illustrative Simulation',
+  },
+  {
+    id: 'inst-zoning',
+    label: 'Municipal Zoning Boards',
+    code: 'ENT-05',
+    type: 'institution',
+    x: 1085,
+    y: 340,
+    metric: '0.45 elasticity',
+    summary: 'Local land-use gatekeepers determining whether rising wages convert into homes or land rents.',
+    redactedNote: 'Incumbent homeowner voting blocs structurally favour supply restriction over density.',
+    provenance: 'Public Data',
+  },
+
+  // Structural Events
+  {
+    id: 'evt-1979',
+    label: '1979–82 Policy Pivot',
+    code: 'EVT-01',
+    type: 'event',
+    x: 115,
+    y: 120,
+    summary: 'Structural break marking global disinflation, union decline, and rising capital income share.',
+    redactedNote: 'Marks the start of the sustained wedge between mean productivity and median hourly pay.',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'evt-2008',
+    label: '2008 Financial Crisis',
+    code: 'EVT-02',
+    type: 'event',
+    x: 790,
+    y: 410,
+    summary: 'Credit contraction that permanently slowed cross-border supply-chain lengthening and boosted QE.',
+    redactedNote: 'Post-2008 ultra-low rates lowered debt-financed buyback hurdles across corporate boards.',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'evt-2020',
+    label: '2020 Liquidity Surge',
+    code: 'EVT-03',
+    type: 'event',
+    x: 595,
+    y: 625,
+    summary: 'Pandemic stimulus, supply bottlenecks, and sharp asset-price appreciation across equities and housing.',
+    redactedNote: 'Triggered the sharpest survey response-rate drop in modern payroll reporting history.',
+    provenance: 'Public Data',
+  },
+
+  // Empirical Findings
+  {
+    id: 'fnd-intangible',
+    label: 'Intangible Capital Shift',
+    code: 'FND-01',
+    type: 'finding',
+    x: 425,
+    y: 455,
+    metric: '36% of capex',
+    summary: 'Modern corporate investment migrated from factories to code, brands, and proprietary datasets.',
+    redactedNote: 'Traditional depreciation rules understate modern software reinvestment needs.',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'fnd-labour',
+    label: 'Falling Labour Share',
+    code: 'FND-02',
+    type: 'finding',
+    x: 340,
+    y: 350,
+    metric: '-5.8 pp GDP',
+    summary: 'Across OECD benchmarks, worker compensation captured a declining share of national value added.',
+    redactedNote: 'Decline concentrates heavily in superstar-dominated tradable and tech industries.',
+    route: 'datalab',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'fnd-wealth',
+    label: 'Housing Wealth Wedge',
+    code: 'FND-03',
+    type: 'finding',
+    x: 1095,
+    y: 115,
+    metric: '+112% real',
+    summary: 'Restrictive cities converted urban wage gains directly into incumbent homeowner equity.',
+    redactedNote: 'Younger cohorts absorb higher debt-to-income ratios without equivalent productivity upside.',
+    provenance: 'Public Data',
+  },
+  {
+    id: 'fnd-noise',
+    label: 'Revision Lag Risk',
+    code: 'FND-04',
+    type: 'finding',
+    x: 245,
+    y: 625,
+    metric: '2.1× wider',
+    summary: 'First-draft economic releases carry systematically wider error bands during turning points.',
+    redactedNote: 'Recession starts are often confirmed 6–9 months after equity repricing begins.',
+    provenance: 'Public Data',
+  },
+];
+
+export const BOARD_EDGES: EvidenceEdge[] = [
+  { from: 'evt-1979', to: 'inv-prod', label: 'structural break', moneyFlow: true },
+  { from: 'inv-prod', to: 'fnd-labour', label: 'drives wedge', moneyFlow: true },
+  { from: 'fnd-labour', to: 'inv-buyback', label: 'profit share', moneyFlow: true },
+  { from: 'inst-etf', to: 'inv-index', label: 'passive inflows', moneyFlow: true },
+  { from: 'inst-etf', to: 'inst-sp10', label: 'cap weighting', moneyFlow: true },
+  { from: 'inv-index', to: 'inst-sp10', label: 'concentration', moneyFlow: true },
+  { from: 'inst-sp10', to: 'inv-buyback', label: 'cash return', moneyFlow: true },
+  { from: 'inv-buyback', to: 'fnd-intangible', label: 'capital shift' },
+  { from: 'evt-2008', to: 'inv-trade', label: 'elasticity drop', moneyFlow: true },
+  { from: 'evt-2008', to: 'inv-buyback', label: 'low debt cost', moneyFlow: true },
+  { from: 'evt-2008', to: 'inst-cb', label: 'QE mandate', moneyFlow: true },
+  { from: 'evt-2020', to: 'inst-cb', label: 'rate shock', moneyFlow: true },
+  { from: 'evt-2020', to: 'inv-revs', label: 'survey lag' },
+  { from: 'evt-2020', to: 'inv-house', label: 'credit boom', moneyFlow: true },
+  { from: 'inv-revs', to: 'fnd-noise', label: 'revision band' },
+  { from: 'inv-revs', to: 'inst-cb', label: 'policy input' },
+  { from: 'inst-zoning', to: 'inv-house', label: 'permit gate', moneyFlow: true },
+  { from: 'inv-house', to: 'fnd-wealth', label: 'equity capture', moneyFlow: true },
+  { from: 'inst-cb', to: 'inv-house', label: 'mortgage rates', moneyFlow: true },
+  { from: 'inst-fmcg', to: 'inv-shrink', label: 'pack sizing', moneyFlow: true },
+  { from: 'inv-shrink', to: 'inv-prod', label: 'real wage drag' },
+  { from: 'fnd-intangible', to: 'inst-sp10', label: 'moat build' },
+  { from: 'fnd-intangible', to: 'inv-prod', label: 'measurement gap' },
+  { from: 'inv-trade', to: 'inst-sp10', label: 'IP exports' },
+  { from: 'inst-sp10', to: 'fnd-labour', label: 'superstar share', moneyFlow: true },
+  { from: 'fnd-noise', to: 'evt-2020', label: 'turning point' },
+];

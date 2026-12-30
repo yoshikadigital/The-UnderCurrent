@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-newsprint: #EAEAEA;
+  --color-sheet: #FFFFFF;
+  --color-slip: #F4F4F4;
+  --color-manila: #DEDEDE;
+  --color-manila-deep: #CCCCCC;
+  --color-ink: #0B0B0B;
+  --color-workbench: #141414;
+  --color-rule: #A8A8A8;
+  --color-seal: #0B0B0B;
+  --color-seal-dark: #2B2B2B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-serif);
+    background-color: var(--color-newsprint);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-newsprint);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-reading {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pure CSS monochrome silver-paper grain texture (zero external image or SVG) */
+.newsprint-surface {
+  background-color: #EAEAEA;
+  background-image:
+    radial-gradient(rgba(11, 11, 11, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(90, 90, 90, 0.04) 0.75px, transparent 0.75px);
+  background-size: 19px 19px, 27px 27px;
+  background-position: 0 0, 9px 13px;
+}
+
+/* Dark matte charcoal workbench subtle grain */
+.workbench-surface {
+  background-color: #0E0E0E;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.032) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(255, 255, 255, 0.02) 0.75px, transparent 0.75px);
+  background-size: 22px 22px, 31px 31px;
+  background-position: 0 0, 11px 7px;
+}
+
+/* Editorial drop cap for opening paragraph of each paper */
+.paper-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.55rem;
+  padding-top: 0.22rem;
+  color: #0B0B0B;
+}
+
+/* Archival rubber seal border (monochrome pure CSS) */
+.archival-seal {
+  border: 2px solid #0B0B0B;
+  outline: 1px solid rgba(11, 11, 11, 0.45);
+  outline-offset: 2px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Crisp custom range sliders for Chart.js / D3 interactive controls */
+input[type="range"].archival-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #BDBDBD;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].archival-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #0B0B0B;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+input[type="range"].archival-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #0B0B0B;
+  border: 2px solid #FFFFFF;
+  border-radius: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid #0B0B0B;
+  outline-offset: 2px;
+}
+
+/* Scoped editorial hero helpers */
+.font-hero-serif {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.055em;
+  word-spacing: -0.09em;
+  line-height: 0.85;
+}
+
+.font-textile {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-variation-settings: "opsz" 144, "SOFT" 95, "WONK" 0;
+  letter-spacing: -0.06em;
+  word-spacing: -0.1em;
+  line-height: 0.84;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 248, 235, 0.96) 0px,
+      rgba(255, 248, 235, 0.96) 1.5px,
+      rgba(214, 198, 174, 0.78) 1.5px,
+      rgba(214, 198, 174, 0.78) 2.5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-textile-dark {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-variation-settings: "opsz" 144, "SOFT" 95, "WONK" 0;
+  letter-spacing: -0.055em;
+  word-spacing: -0.08em;
+  line-height: 0.88;
+}
+
+.font-distressed {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 0.96;
+  background-image: repeating-linear-gradient(
+    0deg,
+    #F2EDE2 0px,
+    #F2EDE2 6px,
+    #DFD8C9 6px,
+    #DFD8C9 7.5px
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-condensed {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-typewriter {
+  font-family: "Special Elite", "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.01em;
+}
+
+.font-hero-condensed {
+  font-family: "Anton", "Barlow Condensed", "Impact", sans-serif;
+  letter-spacing: -0.045em;
+  word-spacing: -0.14em;
+  line-height: 0.79;
+}
+
+.font-hero-sans {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@keyframes bulbFlickerOn {
+  0% { opacity: 0.08; }
+  18% { opacity: 0.92; }
+  28% { opacity: 0.34; }
+  46% { opacity: 1; }
+  62% { opacity: 0.78; }
+  100% { opacity: 1; }
+}
+
+.bulb-ignite {
+  animation: bulbFlickerOn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heroDrip {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes heroRise {
+  to { transform: none; }
+}
+
+@keyframes heroFade {
+  to { opacity: 1; }
+}
+
+.hero-word-rise {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: heroRise 1.1s cubic-bezier(0.16, 0.8, 0.2, 1) forwards;
+}
+
+.hero-fade-in {
+  opacity: 0;
+  animation: heroFade 0.9s 0.55s forwards;
+}
+
+.hero-drip-line {
+  transform-origin: top;
+  animation: heroDrip 2.4s ease-in-out infinite;
+}
+
+.hero-stage-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-word-rise {
+    transform: none !important;
+  }
+  .hero-fade-in {
+    opacity: 1 !important;
+  }
+}
+
+.font-script {
+  font-family: "La Belle Aurore", "Cormorant Garamond", Georgia, cursive;
+  letter-spacing: 0.01em;
+}
+
+/* Crumpled warm-grey newsprint poster surface inspired by analog zine collages */
+.zine-paper-bg {
+  background-color: #DCD9D2;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 18% 12%, rgba(255, 255, 255, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 40% at 84% 82%, rgba(162, 155, 142, 0.35) 0%, transparent 68%),
+    linear-gradient(127deg, transparent 42%, rgba(120, 114, 102, 0.14) 42.3%, transparent 43.4%),
+    linear-gradient(52deg, transparent 58%, rgba(255, 255, 255, 0.34) 58.3%, rgba(125, 118, 106, 0.11) 58.7%, transparent 60%),
+    linear-gradient(164deg, transparent 28%, rgba(120, 114, 102, 0.12) 28.2%, transparent 29.1%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(20, 18, 16, 0.025) 0px, rgba(20, 18, 16, 0.025) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(0deg, rgba(20, 18, 16, 0.03) 0px, transparent 1px, transparent 28px),
+    repeating-linear-gradient(90deg, rgba(20, 18, 16, 0.03) 0px, transparent 1px, transparent 28px);
+}
+
+/* Dark distressed zine cutout card */
+.zine-dark-card {
+  background-color: #161514;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.06) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(255, 255, 255, 0.035) 0.6px, transparent 0.6px);
+  background-size: 17px 17px, 23px 23px;
+  background-position: 0 0, 8px 11px;
+}
+
+.zine-torn-light {
+  background-color: #C9C7C0;
+  background-image:
+    radial-gradient(rgba(15, 14, 12, 0.07) 0.7px, transparent 0.7px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(130, 124, 112, 0.12) 100%);
+  background-size: 13px 13px, 100% 100%;
+}
+
+@keyframes typewriterBlink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.tw-cursor {
+  animation: typewriterBlink 0.9s steps(1, end) infinite;
+}
+
+@keyframes paperEjectUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(0, -135px, 0) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -210px, 0) scale(0.96);
+    opacity: 0;
+  }
+}
+
+.paper-eject-anim {
+  animation: paperEjectUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes printSheetFeed {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, -28px, 0);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.print-sheet-feed {
+  animation: printSheetFeed 1.25s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+}
+
+@keyframes inkScanSweep {
+  0% { top: 0%; opacity: 0.95; }
+  92% { top: 98%; opacity: 0.9; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.ink-scan-bar {
+  animation: inkScanSweep 1.2s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+}
+
+/* Rock-solid ready-to-print stylesheet */
+@media print {
+  @page {
+    margin: 0.65in;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-your-findings,
+  #printable-your-findings * {
+    visibility: visible !important;
+  }
+  #printable-your-findings {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+}

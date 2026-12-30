@@ -1,0 +1,6 @@
+{
+  "name": "THE UNDERCURRENT",
+  "description": "An independent digital publication for quantitative research, statistical investigation, and interactive data journalism across economics, finance, institutions, and human behaviour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
