@@ -158,15 +158,23 @@ export const AiResearcherDesk: React.FC<AiResearcherDeskProps> = ({
         }),
       });
 
-      const data = (await res.json().catch(() => ({}))) as {
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = (isJson ? await res.json().catch(() => ({})) : {}) as {
         answer?: string;
         error?: string;
       };
 
       if (!res.ok || !data.answer) {
+        if (!isJson && (res.status === 404 || res.status === 405 || res.ok)) {
+          setError(
+            `AI Researcher server route is not running here (HTTP ${res.status}). On Render, deploy as a Web Service running "npm start" with GROQ_API_KEY set.`
+          );
+          return;
+        }
         setError(
           data.error ||
-            'Unable to get an answer from the AI Researcher right now. Please try again.'
+            `Unable to get an answer from the AI Researcher (HTTP ${res.status}). Please try again.`
         );
         return;
       }
@@ -568,15 +576,23 @@ export const FloatingAiResearcher: React.FC<FloatingAiResearcherProps> = ({
         }),
       });
 
-      const data = (await res.json().catch(() => ({}))) as {
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = (isJson ? await res.json().catch(() => ({})) : {}) as {
         answer?: string;
         error?: string;
       };
 
       if (!res.ok || !data.answer) {
+        if (!isJson && (res.status === 404 || res.status === 405 || res.ok)) {
+          setError(
+            `AI Researcher server route is not running here (HTTP ${res.status}). On Render, deploy as a Web Service running "npm start" with GROQ_API_KEY set.`
+          );
+          return;
+        }
         setError(
           data.error ||
-            'Unable to get an answer from the AI Researcher right now. Please try again.'
+            `Unable to get an answer from the AI Researcher (HTTP ${res.status}). Please try again.`
         );
         return;
       }

@@ -46,7 +46,7 @@ Response style:
 - Be concise, crisp, analytical, and journalistic — like a sharp economics research editor.
 - Anchor answers in the 2026 Economic Review editions and dossiers whenever relevant, naming specific months/figures.
 - Clearly distinguish verified report figures from analytical interpretation or open caveats.
-- Use clean plain prose and short bullet points (avoid sprawling walls of text or fake citations).
+- Use clean plain prose and short bullet points (avoid wide markdown tables, sprawling walls of text, or fake citations).
 - Never invent specific statistics not grounded in the brief or general established economic principles.
 `;
 
@@ -164,7 +164,7 @@ async function callGroq(
         body: JSON.stringify({
           model,
           messages,
-          max_tokens: 900,
+          max_tokens: 1400,
           temperature: 0.35,
         }),
         signal: controller.signal,
@@ -277,7 +277,7 @@ async function startServer() {
     if (!groqKey && !geminiKey) {
       res.status(503).json({
         error:
-          'The AI Researcher needs GROQ_API_KEY (or GEMINI_API_KEY) configured in Settings > Secrets.',
+          'The AI Researcher needs GROQ_API_KEY (or GEMINI_API_KEY) configured in Settings > Secrets or your hosting environment variables.',
       });
       return;
     }
@@ -310,7 +310,7 @@ async function startServer() {
       if (status === 401 || status === 403 || message.toLowerCase().includes('api_key_invalid')) {
         res.status(403).json({
           error:
-            'Your API key appears invalid or lacks permission. Please verify GROQ_API_KEY in Settings > Secrets.',
+            'Your API key appears invalid or lacks permission. Please verify GROQ_API_KEY in Settings > Secrets or your hosting environment variables.',
         });
         return;
       }
