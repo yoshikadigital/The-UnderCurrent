@@ -251,6 +251,10 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  app.get('/googleeb50e55196530efe.html', (_req: Request, res: Response) => {
+    res.type('text/html').send('google-site-verification: googleeb50e55196530efe.html');
+  });
+
   app.post('/api/researcher', async (req: Request, res: Response) => {
     const groqKey = process.env.GROQ_API_KEY?.trim();
     const geminiKey = process.env.GEMINI_API_KEY?.trim();
