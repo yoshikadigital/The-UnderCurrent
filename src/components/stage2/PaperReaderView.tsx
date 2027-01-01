@@ -24,6 +24,7 @@ import {
 } from './InteractiveDataModules';
 import { VisualDataMaker } from './VisualDataMaker';
 import { TypewriterFindings } from './TypewriterFindings';
+import { AiResearcherDesk } from './AiResearcherDesk';
 
 interface PaperReaderViewProps {
   paper: ArchivePaper;
@@ -910,6 +911,18 @@ export const PaperReaderView: React.FC<PaperReaderViewProps> = ({ paper }) => {
             <div className="print:hidden">
               <VisualDataMaker paper={paper} />
             </div>
+
+            {/* AI Researcher Desk inside Visualizer */}
+            <AiResearcherDesk
+              variant="dark"
+              defaultFocus={paper.title}
+              description={`Challenge assumptions in "${paper.title}", brainstorm chart angles for your Visualizer dataset, or connect findings to the 2026 Economic Review.`}
+              suggestedPrompts={[
+                `Summarize the key tension and caveats in "${paper.title}".`,
+                `What follow-up data series would best test "${paper.title}" in the Visualizer?`,
+                `How do the 2026 Economic Review events connect to "${paper.title}"?`,
+              ]}
+            />
 
             {/* Collective Notes & Highlights — clear bottom margin separating from Your Findings */}
             <section className="print:hidden border-t border-[#2E2A25] pt-10 pb-8 space-y-5">
